@@ -25,8 +25,8 @@ PayHelm.
 Install from the Claude plugin directory, or add this repository directly:
 
 ```
-/plugin marketplace add sukow/payhelm-plugin
-/plugin install payhelm@payhelm-plugin
+/plugin marketplace add sukow/payhelm-claude-plugin
+/plugin install payhelm@payhelm-claude-plugin
 ```
 
 When enabled, approve the `payhelm` connector and sign in with your PayHelm
