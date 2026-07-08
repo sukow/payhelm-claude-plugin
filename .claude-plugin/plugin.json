@@ -1,0 +1,21 @@
+{
+  "name": "payhelm",
+  "description": "PayHelm's AI business analyst for e-commerce merchants. Connects Claude to orders, revenue, ads, email marketing, shipping, inventory, and web traffic across Shopify, Amazon, Google Ads, Facebook, Klaviyo, and more.",
+  "version": "0.1.0",
+  "author": {
+    "name": "PayHelm",
+    "email": "success@payhelm.com",
+    "url": "https://payhelm.com"
+  },
+  "homepage": "https://payhelm.com",
+  "repository": "https://github.com/sukow/payhelm-plugin",
+  "keywords": [
+    "ecommerce",
+    "analytics",
+    "shopify",
+    "google-ads",
+    "email-marketing",
+    "shipping",
+    "reporting"
+  ]
+}
