@@ -20,8 +20,7 @@ payhelm-claude-plugin/
 ```
 
 This repo is a **thin wrapper** for Claude's plugin directory. The actual MCP
-server and business logic live in the private `payhelm-mcp` repo and run at
-`https://mcp.payhelm.com`.
+server and business logic run at `https://mcp.payhelm.com`.
 
 ## Package for Claude upload
 
