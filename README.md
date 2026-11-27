@@ -11,11 +11,13 @@ PayHelm.
 ```
 payhelm-claude-plugin/
 ├── .claude-plugin/
-│   └── plugin.json       # plugin manifest (required)
+│   ├── plugin.json       # plugin manifest (required)
+│   └── icon.png          # listing icon (square PNG, 1024 px)
 ├── .mcp.json             # remote MCP connector config
 ├── skills/
 │   └── getting-started/
 │       └── SKILL.md      # setup / onboarding skill
+├── LICENSE               # MIT
 └── README.md
 ```
 
@@ -41,7 +43,7 @@ Fix anything reported before packaging.
 
 The zip must contain the **plugin files at the top level** — not wrapped in an
 extra parent folder. After unzipping, you should see `.claude-plugin/`,
-`.mcp.json`, `skills/`, and `README.md` immediately.
+`.mcp.json`, `skills/`, `LICENSE`, and `README.md` immediately.
 
 **Option A — use the helper script (recommended):**
 
