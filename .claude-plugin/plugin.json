@@ -1,7 +1,7 @@
 {
   "name": "payhelm",
   "description": "PayHelm's AI business analyst for e-commerce merchants. Connects Claude to orders, revenue, ads, email marketing, shipping, inventory, and web traffic across Shopify, Amazon, Google Ads, Facebook, Klaviyo, and more.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "author": {
     "name": "Sukow",

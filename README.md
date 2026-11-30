@@ -45,26 +45,19 @@ The zip must contain the **plugin files at the top level** — not wrapped in an
 extra parent folder. After unzipping, you should see `.claude-plugin/`,
 `.mcp.json`, `skills/`, `LICENSE`, and `README.md` immediately.
 
-**Option A — use the helper script (recommended):**
-
-```bash
-chmod +x scripts/package-plugin.sh
-./scripts/package-plugin.sh
-```
-
-This writes `dist/payhelm-claude-plugin.zip`.
-
-**Option B — manual zip from repo root:**
+From the repo root:
 
 ```bash
 mkdir -p dist
 zip -r dist/payhelm-claude-plugin.zip . \
   -x '.git/*' \
   -x 'dist/*' \
-  -x 'scripts/*' \
   -x '*.zip' \
   -x '.DS_Store'
 ```
+
+The plugin directory refuses shell scripts from organizations that aren't
+Verified, so this repo deliberately contains no `.sh` files.
 
 ### 3. Upload in Claude
 
@@ -81,11 +74,10 @@ Do **not** include:
 
 - `.git/`
 - `dist/` or other `*.zip` files
-- `scripts/` (packaging helpers only)
 - editor cruft (`.DS_Store`, `.idea/`, `.vscode/`)
 
-The `.gitignore` in this repo keeps those out of git; the packaging script
-excludes them from the zip as well.
+The `.gitignore` in this repo keeps those out of git; the `zip` exclusions
+above keep them out of the archive as well.
 
 ## What's included
 
