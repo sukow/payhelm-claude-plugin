@@ -11,8 +11,7 @@ PayHelm.
 ```
 payhelm-claude-plugin/
 ├── .claude-plugin/
-│   ├── plugin.json       # plugin manifest (required)
-│   └── icon.png          # listing icon (square PNG, 1024 px)
+│   └── plugin.json       # plugin manifest (required)
 ├── .mcp.json             # remote MCP connector config
 ├── skills/
 │   └── getting-started/
@@ -56,8 +55,10 @@ zip -r dist/payhelm-claude-plugin.zip . \
   -x '.DS_Store'
 ```
 
-The plugin directory refuses shell scripts from organizations that aren't
-Verified, so this repo deliberately contains no `.sh` files.
+The plugin directory accepts only a fixed list of files from organizations
+that aren't Verified, so this repo deliberately contains no shell scripts,
+binary files (including a listing icon), or `.gitignore`. Add them back once
+the organization is Verified.
 
 ### 3. Upload in Claude
 
@@ -76,8 +77,7 @@ Do **not** include:
 - `dist/` or other `*.zip` files
 - editor cruft (`.DS_Store`, `.idea/`, `.vscode/`)
 
-The `.gitignore` in this repo keeps those out of git; the `zip` exclusions
-above keep them out of the archive as well.
+The `zip` exclusions above keep them out of the archive.
 
 ## What's included
 
