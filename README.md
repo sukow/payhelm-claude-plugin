@@ -1,109 +1,75 @@
 # PayHelm plugin for Claude
 
-PayHelm's AI business analyst for e-commerce merchants. This plugin connects
-Claude to the hosted PayHelm MCP server (`https://mcp.payhelm.com`), giving
-Claude access to your orders, revenue, advertising, email marketing, shipping,
-inventory, and web-traffic data across the platforms you've connected to
+PayHelm is an analytics and reporting platform for e-commerce merchants. This
+plugin connects Claude to your PayHelm account so you can ask questions about
+your business in plain language and get answers from your real data: orders,
+revenue, profit, advertising, email marketing, shipping, inventory, and web
+traffic, across every store and marketing platform you have connected to
 PayHelm.
 
-## Repository layout
+## What the plugin contains
 
-```
-payhelm-claude-plugin/
-├── .claude-plugin/
-│   └── plugin.json       # plugin manifest (required)
-├── .mcp.json             # remote MCP connector config
-├── skills/
-│   └── getting-started/
-│       └── SKILL.md      # setup / onboarding skill
-├── LICENSE               # MIT
-└── README.md
-```
+- **One remote MCP connector** named `payhelm`, pointing at PayHelm's hosted
+  MCP server at `https://mcp.payhelm.com/mcp` (Streamable HTTP, OAuth 2.0).
+- **One skill**, `getting-started`, that explains how to connect your account,
+  what you can ask, and how to troubleshoot.
 
-This repo is a **thin wrapper** for Claude's plugin directory. The actual MCP
-server and business logic run at `https://mcp.payhelm.com`.
-
-## Package for Claude upload
-
-Anthropic accepts either a **public GitHub repo link** or a **zip file** in the
-plugin submission form. Use these steps to build the zip locally.
-
-### 1. Validate the plugin
-
-From the repo root:
-
-```bash
-claude plugin validate .
-```
-
-Fix anything reported before packaging.
-
-### 2. Create the upload zip
-
-The zip must contain the **plugin files at the top level** — not wrapped in an
-extra parent folder. After unzipping, you should see `.claude-plugin/`,
-`.mcp.json`, `skills/`, `LICENSE`, and `README.md` immediately.
-
-From the repo root:
-
-```bash
-mkdir -p dist
-zip -r dist/payhelm-claude-plugin.zip . \
-  -x '.git/*' \
-  -x 'dist/*' \
-  -x '*.zip' \
-  -x '.DS_Store'
-```
-
-The plugin directory accepts only a fixed list of files from organizations
-that aren't Verified, so this repo deliberately contains no shell scripts,
-binary files (including a listing icon), or `.gitignore`. Add them back once
-the organization is Verified.
-
-### 3. Upload in Claude
-
-1. Open the plugin submission form (Team Owner: Claude admin settings →
-   Directory → Plugins → submit).
-2. Choose **upload a zip file** (instead of GitHub URL, if you prefer).
-3. Upload `dist/payhelm-claude-plugin.zip`.
-4. Complete the listing fields (description, docs URL, privacy policy URL,
-   icon, test account credentials).
-
-### What to exclude from the zip
-
-Do **not** include:
-
-- `.git/`
-- `dist/` or other `*.zip` files
-- editor cruft (`.DS_Store`, `.idea/`, `.vscode/`)
-
-The `zip` exclusions above keep them out of the archive.
-
-## What's included
-
-- **MCP connector** (`payhelm`) — a remote, OAuth-authenticated MCP server
-  exposing ~260 tools for reporting, advertising, email/SMS marketing,
-  storefront management, shipping, and analytics.
-- **`getting-started` skill** — guides Claude and the user through connecting
-  the server and explains available capabilities.
+That is the whole plugin. It contains no scripts, hooks, agents, commands, or
+local servers, and nothing runs on your machine. All data access happens on
+PayHelm's servers after you sign in.
 
 ## Requirements
 
-- A PayHelm account (`https://payhelm.com`) with at least one store or
-  integration connected.
-- The plugin authenticates with **OAuth 2.0** — no API keys or tokens to paste.
+- A PayHelm account at https://payhelm.com with at least one store or
+  marketing integration connected.
+- Nothing else. Authentication uses OAuth 2.0 in your browser, so there are no
+  API keys or tokens to paste.
 
-## Installation
+## Setup
 
-Install from the Claude plugin directory, or add this repository directly:
+1. Install the plugin from the Claude plugin directory.
+2. On the plugin's page, connect the `payhelm` connector. A PayHelm sign-in
+   page opens in your browser.
+3. Sign in with your PayHelm credentials (the same ones you use at
+   https://app.payhelm.com) and approve the requested access.
+4. Return to Claude and start asking questions.
+
+Claude Code users can also install directly from this repository:
 
 ```
 /plugin marketplace add sukow/payhelm-claude-plugin
 /plugin install payhelm@payhelm-claude-plugin
 ```
 
-When enabled, approve the `payhelm` connector and sign in with your PayHelm
-account. See the `getting-started` skill for the full connection walkthrough.
+## Example prompts
+
+- "What was my revenue, order count, and average order value last month
+  compared to the month before?"
+- "Which products had the highest return on ad spend in Google Ads over the
+  last 30 days?"
+- "Show me my top 10 customers by lifetime value and when they last ordered."
+- "How did the Klaviyo campaign I sent on Monday perform?"
+- "Which SKUs are likely to run out of stock in the next two weeks?"
+
+## What you can do once connected
+
+- **Reporting**: orders, line items, customers, products, brands, SKUs, trends,
+  cohorts, and year-over-year comparisons.
+- **Advertising**: performance reporting for Google Ads, Facebook/Meta Ads,
+  Amazon Ads, and TikTok Ads, plus campaign management tools.
+- **Email and SMS marketing**: Klaviyo and Mailchimp campaigns, flows, segments,
+  and lists.
+- **Storefronts**: orders, products, and inventory from Shopify, BigCommerce,
+  WooCommerce, Wix, eBay, Etsy, Walmart, and Amazon.
+- **Shipping**: Shippo and Shipsurance shipments, rates, and insurance.
+- **Web analytics**: Google Analytics 4, Google Tag Manager, and PayHelm's
+  first-party storefront traffic data.
+
+Most tools are read-only reports. Tools that change something in a connected
+platform (for example pausing an ad campaign or creating a product) are
+clearly described as such in their tool descriptions. Claude asks you to
+confirm before running one, and PayHelm only exposes those actions for
+accounts whose plan and connected integrations allow them.
 
 ## Supported platforms
 
@@ -112,14 +78,42 @@ Google Ads, Facebook/Meta Ads, Amazon Ads, TikTok Ads, Google Analytics 4,
 Google Tag Manager, Google Merchant Center, Klaviyo, Mailchimp, Shippo,
 Shipsurance, ChannelAdvisor, Feedonomics, and more.
 
+## Data handling and privacy
+
+- The plugin sends your requests only to `https://mcp.payhelm.com`. It does
+  not contact any other service.
+- PayHelm reads only data from the stores and integrations you have connected
+  to your PayHelm account, and only after you complete the OAuth consent flow.
+- Disconnecting the `payhelm` connector in Claude revokes the plugin's access.
+  You can also revoke access from your PayHelm account settings.
+- Full details on collection, use, storage, retention, and third-party sharing
+  are in the privacy policy at https://payhelm.com/privacy and the terms at
+  https://payhelm.com/terms.
+
+## Troubleshooting
+
+- **"Not authorized" or "API key is required"**: the OAuth connection did not
+  complete. Disconnect and reconnect the `payhelm` connector.
+- **A platform's data is missing**: that integration is not connected to your
+  PayHelm account. Connect it from the Integrations page in PayHelm and retry.
+- **Numbers look stale**: PayHelm syncs most platforms every few hours. Check
+  the integration's last sync time in PayHelm.
+
 ## Support
 
 - Help center: https://payhelm.com/help
 - Email: success@payhelm.com
 
-## Privacy
+## Repository layout
 
-PayHelm accesses only the data in accounts you explicitly connect, and only
-after you complete the OAuth consent flow. See our privacy policy at
-https://payhelm.com/privacy for data collection, usage, storage, retention,
-and third-party sharing details.
+```
+payhelm-claude-plugin/
+├── .claude-plugin/
+│   └── plugin.json       # plugin manifest
+├── .mcp.json             # remote MCP connector config
+├── skills/
+│   └── getting-started/
+│       └── SKILL.md      # setup and onboarding skill
+├── LICENSE               # MIT
+└── README.md
+```
