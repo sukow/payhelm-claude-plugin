@@ -5,11 +5,12 @@ description: Use when a user installs or activates the PayHelm plugin, asks how 
 
 # Getting started with PayHelm
 
-PayHelm connects Claude to a merchant's e-commerce data and marketing tools
-through the hosted PayHelm MCP server (`https://mcp.payhelm.com/mcp`). It acts
-as a business analyst: it reads real order, revenue, advertising, email,
-shipping, inventory, and web-traffic data from the platforms the merchant has
-connected to PayHelm and answers questions about them.
+This plugin connects Claude to a merchant's e-commerce data and marketing
+tools through the hosted PayHelm MCP server (`https://mcp.payhelm.com/mcp`).
+Once connected, Claude can act as a business analyst: it reads real order,
+revenue, advertising, email, shipping, inventory, and web-traffic data from the
+platforms the merchant has connected to PayHelm and answers questions about
+them.
 
 ## Connecting
 
@@ -58,4 +59,6 @@ before using the plugin.
 - **A platform's data is missing**: that integration isn't connected to the
   user's PayHelm account. Connect it from the PayHelm Integrations page, then
   retry.
-- Still stuck? Email `success@payhelm.com` or visit `https://payhelm.com/help`.
+- Still stuck? For account or data questions, point the user to the PayHelm
+  help center at `https://payhelm.com/help`. For a problem with this plugin,
+  open an issue at `https://github.com/sukow/payhelm-claude-plugin/issues`.

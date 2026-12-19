@@ -1,19 +1,18 @@
 {
-  "name": "payhelm",
-  "displayName": "PayHelm",
-  "description": "PayHelm's AI business analyst for e-commerce merchants. Connects Claude to orders, revenue, ads, email marketing, shipping, inventory, and web traffic across Shopify, Amazon, Google Ads, Facebook, Klaviyo, and more.",
-  "version": "0.1.4",
+  "name": "payhelm-analytics",
+  "displayName": "PayHelm Analytics by Sukow",
+  "description": "Connects Claude to the PayHelm e-commerce analytics platform: orders, revenue, ads, email marketing, shipping, inventory, and web traffic across Shopify, Amazon, Google Ads, Facebook, Klaviyo, and more. Works with PayHelm.",
+  "version": "0.1.5",
   "license": "MIT",
   "author": {
     "name": "Sukow",
-    "email": "success@payhelm.com",
-    "url": "https://payhelm.com"
+    "url": "https://github.com/sukow"
   },
   "icon": "./.claude-plugin/icon.png",
-  "homepage": "https://payhelm.com",
+  "homepage": "https://github.com/sukow/payhelm-claude-plugin",
   "repository": "https://github.com/sukow/payhelm-claude-plugin",
-  "documentationUrl": "https://payhelm.com/help",
-  "supportUrl": "https://payhelm.com/help",
+  "documentationUrl": "https://github.com/sukow/payhelm-claude-plugin#readme",
+  "supportUrl": "https://github.com/sukow/payhelm-claude-plugin/issues",
   "privacyPolicyUrl": "https://payhelm.com/privacy",
   "termsOfServiceUrl": "https://payhelm.com/terms",
   "keywords": [
