@@ -9,6 +9,7 @@
     "email": "success@payhelm.com",
     "url": "https://payhelm.com"
   },
+  "icon": "./.claude-plugin/icon.png",
   "homepage": "https://payhelm.com",
   "repository": "https://github.com/sukow/payhelm-claude-plugin",
   "documentationUrl": "https://payhelm.com/help",
