@@ -1,22 +1,22 @@
-# PayHelm Analytics by Sukow
+# PayHelm for Claude
 
-A Claude plugin, made by Sukow, that works with PayHelm. PayHelm is an
-analytics and reporting platform for e-commerce merchants. With this plugin
-installed you can ask Claude questions about your business in plain language
-and get answers from the data in your PayHelm account: orders, revenue, profit,
-advertising, email marketing, shipping, inventory, and web traffic, across
-every store and marketing platform connected to that account.
+PayHelm is the AI business analyst for e-commerce merchants. This official
+plugin connects Claude to your PayHelm account so you can ask questions about
+your business in plain language and get answers from your real data: orders,
+revenue, profit, advertising, email marketing, shipping, inventory, and web
+traffic, across every store and marketing platform you have connected to
+PayHelm.
 
 ## What the plugin contains
 
-- **One remote MCP connector** named `payhelm`, pointing at PayHelm's hosted
-  MCP server at `https://mcp.payhelm.com/mcp` (Streamable HTTP, OAuth 2.0).
-- **One skill**, `getting-started`, that explains how to connect an account,
+- **One remote MCP connector** named `payhelm`, pointing at our hosted MCP
+  server at `https://mcp.payhelm.com/mcp` (Streamable HTTP, OAuth 2.0).
+- **One skill**, `getting-started`, that explains how to connect your account,
   what you can ask, and how to troubleshoot.
 
 That is the whole plugin. It contains no scripts, hooks, agents, commands, or
 local servers, and nothing runs on your machine. All data access happens on
-PayHelm's servers after you sign in there.
+PayHelm's servers after you sign in.
 
 ## Requirements
 
@@ -30,14 +30,15 @@ PayHelm's servers after you sign in there.
 1. Install the plugin from the Claude plugin directory.
 2. On the plugin's page, connect the `payhelm` connector. A PayHelm sign-in
    page opens in your browser.
-3. Sign in with your PayHelm credentials and approve the requested access.
+3. Sign in with your PayHelm credentials (the same ones you use at
+   https://app.payhelm.com) and approve the requested access.
 4. Return to Claude and start asking questions.
 
 Claude Code users can also install directly from this repository:
 
 ```
 /plugin marketplace add sukow/payhelm-claude-plugin
-/plugin install payhelm-analytics@payhelm-claude-plugin
+/plugin install payhelm@payhelm-claude-plugin
 ```
 
 ## Example prompts
@@ -66,11 +67,11 @@ Claude Code users can also install directly from this repository:
 
 Most tools are read-only reports. Tools that change something in a connected
 platform (for example pausing an ad campaign or creating a product) are
-described as such in their tool descriptions. Claude asks you to confirm
-before running one, and the PayHelm server only exposes those actions for
+clearly described as such in their tool descriptions. Claude asks you to
+confirm before running one, and PayHelm only exposes those actions for
 accounts whose plan and connected integrations allow them.
 
-## Platforms PayHelm works with
+## Supported platforms
 
 Shopify, Amazon, BigCommerce, WooCommerce, Wix, eBay, Etsy, Walmart, PayPal,
 Google Ads, Facebook/Meta Ads, Amazon Ads, TikTok Ads, Google Analytics 4,
@@ -80,14 +81,13 @@ Shipsurance, ChannelAdvisor, Feedonomics, and more.
 ## Data handling and privacy
 
 - The plugin sends your requests only to `https://mcp.payhelm.com`. It does
-  not contact any other service, and this plugin itself stores nothing.
-- The PayHelm server reads only data from the stores and integrations
-  connected to your PayHelm account, and only after you complete the OAuth
-  consent flow there.
+  not contact any other service.
+- PayHelm reads only data from the stores and integrations you have connected
+  to your PayHelm account, and only after you complete the OAuth consent flow.
 - Disconnecting the `payhelm` connector in Claude revokes the plugin's access.
   You can also revoke access from your PayHelm account settings.
-- How the PayHelm service collects, uses, stores, and retains data is set out
-  in its privacy policy at https://payhelm.com/privacy and its terms at
+- Full details on collection, use, storage, retention, and third-party sharing
+  are in our privacy policy at https://payhelm.com/privacy and our terms at
   https://payhelm.com/terms.
 
 ## Troubleshooting
@@ -101,10 +101,8 @@ Shipsurance, ChannelAdvisor, Feedonomics, and more.
 
 ## Support
 
-- Questions or problems with this plugin: open an issue at
-  https://github.com/sukow/payhelm-claude-plugin/issues
-- Questions about your PayHelm account or data: use the PayHelm help center at
-  https://payhelm.com/help
+- Help center: https://payhelm.com/help
+- Email: success@payhelm.com
 
 ## Repository layout
 
@@ -121,4 +119,4 @@ payhelm-claude-plugin/
 └── README.md
 ```
 
-PayHelm is a trademark of its owner. This plugin is published by Sukow.
+PayHelm is a product of Sukow Inc. © Sukow Inc. All rights reserved.
